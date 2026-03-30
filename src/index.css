@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #0a0a0f;
+  }
+}
+
+@layer components {
+  .scanlines {
+    position: relative;
+  }
+
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .terminal-window {
+    background-color: #0d1117;
+    border: 1px solid #1e293b;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .terminal-titlebar {
+    background-color: #161b22;
+    border-bottom: 1px solid #1e293b;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .terminal-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .upload-zone {
+    border: 2px dashed #1e293b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .upload-zone:hover,
+  .upload-zone.drag-over {
+    border-color: #00ff41;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+  }
+
+  .btn-primary {
+    @apply bg-terminal-green text-terminal-dark font-mono font-bold px-4 py-2 rounded
+      hover:bg-opacity-90 transition-all duration-150 text-sm;
+  }
+
+  .btn-secondary {
+    @apply border border-terminal-cyan text-terminal-cyan font-mono px-4 py-2 rounded
+      hover:bg-terminal-cyan hover:bg-opacity-10 transition-all duration-150 text-sm;
+  }
+
+  .btn-ghost {
+    @apply border border-slate-700 text-slate-400 font-mono px-4 py-2 rounded
+      hover:border-slate-500 hover:text-slate-300 transition-all duration-150 text-sm;
+  }
+
+  .slider-input {
+    @apply w-full h-2 rounded-lg appearance-none cursor-pointer;
+    background: #1e293b;
+  }
+
+  .slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00ff41;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(0, 255, 65, 0.5);
+  }
+
+  .slider-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00ff41;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 6px rgba(0, 255, 65, 0.5);
+  }
+
+  .ascii-output {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: pre;
+    display: block;
+  }
+
+  .toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+  }
+
+  .toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #1e293b;
+    border-radius: 24px;
+    transition: 0.2s;
+  }
+
+  .toggle-slider:before {
+    position: absolute;
+    content: '';
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #64748b;
+    border-radius: 50%;
+    transition: 0.2s;
+  }
+
+  .toggle-switch input:checked + .toggle-slider {
+    background-color: rgba(0, 255, 65, 0.2);
+    border: 1px solid #00ff41;
+  }
+
+  .toggle-switch input:checked + .toggle-slider:before {
+    transform: translateX(20px);
+    background-color: #00ff41;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(0, 255, 65, 0.05) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
